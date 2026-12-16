@@ -1,0 +1,1331 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS — Purple Universe 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --dark: #10091e;
+    --purple: #7045a5;
+    --light: #c9a8ff;
+    --pink: #e5b9e8;
+    --white: #f8f2ff;
+    --card: rgba(255,255,255,0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #713da833, transparent 35%),
+        radial-gradient(circle at 85% 65%, #a34aaf22, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(16,9,30,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--light);
+    opacity: 1;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 130px 20px 80px;
+    position: relative;
+    background:
+        linear-gradient(180deg, #160b2c88, #10091e),
+        radial-gradient(ellipse at center, #7146a5 0%, #211239 48%, #10091e 85%);
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    top: 20%;
+    right: 15%;
+    font-size: 55px;
+    color: #d7b6ff66;
+    animation: sparkle 3s infinite;
+}
+
+.hero::before {
+    content: "✧";
+    position: absolute;
+    bottom: 20%;
+    left: 15%;
+    font-size: 65px;
+    color: #d7b6ff66;
+    animation: sparkle 4s infinite;
+}
+
+@keyframes sparkle {
+    50% { opacity: 0.3; transform: scale(1.3) rotate(25deg); }
+}
+
+.hero-label {
+    color: var(--light);
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 13vw, 145px);
+    letter-spacing: 12px;
+    text-shadow: 0 0 45px #c18bff77;
+}
+
+.hero h2 {
+    font-size: 17px;
+    letter-spacing: 5px;
+    font-weight: 400;
+    margin: 10px 0 25px;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #d4c7e4;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.main-button {
+    margin-top: 35px;
+    display: inline-block;
+    padding: 16px 35px;
+    border: 1px solid #c9a8ff;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #7849a7, #a56bc2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    cursor: pointer;
+    color: white;
+}
+
+.main-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #a56bc277;
+}
+
+/* GENERAL */
+
+section {
+    padding: 100px 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading span {
+    color: var(--light);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    margin-top: 15px;
+}
+
+.section-heading p {
+    color: #b9a9cb;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-text {
+    line-height: 2;
+    color: #d1c5df;
+    font-size: 14px;
+}
+
+.about-text h3 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about-visual {
+    min-height: 310px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 50% 40%, #bd92ed77, transparent 40%),
+        linear-gradient(135deg, #44266c, #1d1233);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 95px;
+    box-shadow: 0 20px 60px #0005;
+    border: 1px solid #ffffff20;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid #ffffff13;
+    padding: 20px 10px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--light);
+}
+
+.stat small {
+    color: #b9a9cb;
+    font-size: 10px;
+}
+
+/* MEMBERS */
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.member-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 30px 15px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid #ffffff15;
+    transition: 0.4s;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--light);
+    background: #8154a52b;
+}
+
+.member-number {
+    font-size: 11px;
+    color: #a98ac8;
+    letter-spacing: 3px;
+}
+
+.member-avatar {
+    width: 110px;
+    height: 110px;
+    margin: 20px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(135deg, #57327e, #bb91df);
+    box-shadow: 0 0 30px #a56bc233;
+    border: 2px solid #ffffff30;
+}
+
+.member-card:nth-child(2) .member-avatar {
+    background: linear-gradient(135deg,#a477bb,#e6b9dc);
+}
+.member-card:nth-child(3) .member-avatar {
+    background: linear-gradient(135deg,#38306c,#9281d8);
+}
+.member-card:nth-child(4) .member-avatar {
+    background: linear-gradient(135deg,#8c5399,#e3a9d8);
+}
+.member-card:nth-child(5) .member-avatar {
+    background: linear-gradient(135deg,#6a4b9c,#b3a5e8);
+}
+.member-card:nth-child(6) .member-avatar {
+    background: linear-gradient(135deg,#5b4b8d,#b0a1cb);
+}
+.member-card:nth-child(7) .member-avatar {
+    background: linear-gradient(135deg,#442d7c,#a78bd6);
+}
+
+.member-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.member-card .real-name {
+    font-size: 11px;
+    color: #bba8ce;
+}
+
+.member-card .role {
+    margin-top: 15px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #e2d5ee;
+}
+
+.member-card .birthday {
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--light);
+}
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: linear-gradient(#a56bc2, #59377f, transparent);
+}
+
+.timeline-item {
+    width: 50%;
+    position: relative;
+    padding: 0 40px 45px;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-item::after {
+    content: "✦";
+    position: absolute;
+    top: 0;
+    color: white;
+    background: #8855b4;
+    border: 4px solid #25153b;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -11px;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -11px;
+}
+
+.timeline-card {
+    background: var(--card);
+    border: 1px solid #ffffff17;
+    border-radius: 15px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.timeline-card:hover {
+    background: #784ca02b;
+    transform: scale(1.03);
+}
+
+.timeline-card .year {
+    color: var(--light);
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.timeline-card h3 {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.timeline-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #c8b9d8;
+}
+
+/* QUIZ */
+
+.quiz-section {
+    max-width: 100%;
+    background:
+        radial-gradient(ellipse at center, #613b8a55, transparent 70%);
+}
+
+.quiz-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    padding: 55px 25px;
+    background: #ffffff09;
+    border: 1px solid #c9a8ff44;
+    border-radius: 30px;
+    box-shadow: 0 20px 70px #0003;
+}
+
+.quiz-symbol {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.quiz-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.quiz-box p {
+    font-size: 13px;
+    color: #cbbbdc;
+    line-height: 1.8;
+}
+
+.quiz-button {
+    padding: 17px 35px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-weight: 800;
+    font-family: inherit;
+    letter-spacing: 1px;
+    background: linear-gradient(120deg,#7445a5,#bd7dc4);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #bd7dc477;
+}
+
+.quiz-result {
+    display: none;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #a17bc522;
+    border: 1px solid #c9a8ff55;
+    animation: appear 0.5s ease;
+}
+
+.quiz-result h3 {
+    color: var(--light);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.quiz-result p {
+    font-size: 14px;
+    color: white;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* FACTS */
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.fact {
+    background: var(--card);
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 1px solid #ffffff13;
+    transition: 0.3s;
+}
+
+.fact:hover {
+    transform: translateY(-7px);
+    border-color: #b88ce6;
+}
+
+.fact span {
+    font-size: 30px;
+}
+
+.fact h3 {
+    font-size: 16px;
+    margin: 20px 0 10px;
+    color: var(--light);
+}
+
+.fact p {
+    color: #c7b9d7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 20px;
+    text-align: center;
+    background: #0b0613;
+    border-top: 1px solid #ffffff15;
+}
+
+footer h2 {
+    font-size: 26px;
+    letter-spacing: 8px;
+    color: var(--light);
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #9f8db1;
+    line-height: 2;
+}
+
+footer a {
+    color: var(--light);
+    text-decoration: underline;
+}
+
+/* TOP BUTTON */
+
+.top-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #c9a8ff55;
+    background: #7045a5;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 90;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        padding: 25px;
+        background: #160c29;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .members-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 0 0 35px 40px;
+    }
+
+    .timeline-item:nth-child(odd)::after,
+    .timeline-item:nth-child(even)::after {
+        left: 0;
+        right: auto;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+}
+
+@media(max-width: 400px) {
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a href="#home" class="logo">BTS.</a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#about">О группе</a>
+        <a href="#members">Участники</a>
+        <a href="#timeline">История</a>
+        <a href="#quiz">Тест</a>
+        <a href="#facts">Факты</a>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-label">WELCOME TO THE PURPLE UNIVERSE</div>
+
+    <h1>BTS</h1>
+    <h2>BEYOND THE SCENE</h2>
+
+    <p>
+        Семь разных личностей, одна история и миллионы сердец,
+        объединённых музыкой. Добро пожаловать во вселенную
+        Bangtan Sonyeondan.
+    </p>
+
+    <a href="#about" class="main-button">ПОГРУЗИТЬСЯ В ИСТОРИЮ ✦</a>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <div class="section-heading">
+        <span>01 — INTRODUCTION</span>
+        <h2>Что такое BTS?</h2>
+        <p>История группы, которая изменила музыкальный мир.</p>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+            <h3>Seven members. One universe.</h3>
+
+            BTS (방탄소년단) — южнокорейская музыкальная
+            группа, дебютировавшая 13 июня 2013 года
+            под лейблом Big Hit Entertainment.
+
+            <br><br>
+
+            Название Bangtan Sonyeondan переводится
+            как «Пуленепробиваемые бойскауты».
+            Позднее группа также стала использовать
+            значение Beyond The Scene.
+
+            <br><br>
+
+            BTS известны не только музыкой, но и
+            глубокими темами своих произведений:
+            взросление, поиск себя, принятие,
+            дружба, любовь и преодоление трудностей.
+
+            <br><br>
+
+            Их фанатское сообщество называется ARMY.
+            Именно поклонники стали важной частью
+            истории группы.
+        </div>
+
+        <div class="about-visual">
+            💜
+        </div>
+
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>7</strong>
+            <small>УЧАСТНИКОВ</small>
+        </div>
+        <div class="stat">
+            <strong>2013</strong>
+            <small>ГОД ДЕБЮТА</small>
+        </div>
+        <div class="stat">
+            <strong>ARMY</strong>
+            <small>НАЗВАНИЕ ФАНДОМА</small>
+        </div>
+    </div>
+
+</section>
+
+<!-- MEMBERS -->
+
+<section id="members" class="reveal">
+
+    <div class="section-heading">
+        <span>02 — THE MEMBERS</span>
+        <h2>Семь звёзд BTS</h2>
+        <p>Познакомимся с каждым участником поближе.</p>
+    </div>
+
+    <div class="members-grid">
+
+        <div class="member-card">
+            <div class="member-number">01 / LEADER</div>
+            <div class="member-avatar">RM</div>
+            <h3>RM</h3>
+            <div class="real-name">Ким Намджун</div>
+            <div class="role">
+                Лидер группы, рэпер.
+                Известен своим интеллектом,
+                любовью к искусству и философии.
+            </div>
+            <div class="birthday">12 сентября 1994</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">02 / VOCAL</div>
+            <div class="member-avatar">JIN</div>
+            <h3>Jin</h3>
+            <div class="real-name">Ким Сокджин</div>
+            <div class="role">
+                Вокалист. Известен чувством юмора,
+                любовью к кулинарии и знаменитым
+                самоуверенным обаянием.
+            </div>
+            <div class="birthday">4 декабря 1992</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">03 / RAPPER</div>
+            <div class="member-avatar">SG</div>
+            <h3>SUGA</h3>
+            <div class="real-name">Мин Юнги</div>
+            <div class="role">
+                Рэпер и продюсер.
+                Спокойный характер, острый юмор
+                и большая любовь к музыке.
+            </div>
+            <div class="birthday">9 марта 1993</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">04 / DANCE</div>
+            <div class="member-avatar">JH</div>
+            <h3>j-hope</h3>
+            <div class="real-name">Чон Хосок</div>
+            <div class="role">
+                Рэпер и танцор.
+                Энергия группы, яркая улыбка
+                и невероятная любовь к танцам.
+            </div>
+            <div class="birthday">18 февраля 1994</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">05 / VOCAL</div>
+            <div class="member-avatar">JM</div>
+            <h3>Jimin</h3>
+            <div class="real-name">Пак Чимин</div>
+            <div class="role">
+                Вокалист и танцор.
+                Известен выразительным исполнением,
+                мягкостью и харизмой.
+            </div>
+            <div class="birthday">13 октября 1995</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">06 / VOCAL</div>
+            <div class="member-avatar">V</div>
+            <h3>V</h3>
+            <div class="real-name">Ким Тэхён</div>
+            <div class="role">
+                Вокалист. Любит фотографию,
+                искусство, джаз и обладает
+                узнаваемым глубоким голосом.
+            </div>
+            <div class="birthday">30 декабря 1995</div>
+        </div>
+
+        <div class="member-card">
+            <div class="member-number">07 / GOLDEN MAKNAE</div>
+            <div class="member-avatar">JK</div>
+            <h3>Jung Kook</h3>
+            <div class="real-name">Чон Чонгук</div>
+            <div class="role">
+                Вокалист и танцор.
+                Универсальный артист, который
+                умеет практически всё.
+            </div>
+            <div class="birthday">1 сентября 1997</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TIMELINE -->
+
+<section id="timeline" class="reveal">
+
+    <div class="section-heading">
+        <span>03 — HISTORY</span>
+        <h2>История BTS</h2>
+        <p>Главные моменты на пути к мировой сцене.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2013</div>
+                <h3>Начало истории</h3>
+                <p>
+                    13 июня BTS официально дебютируют
+                    с альбомом 2 COOL 4 SKOOL
+                    и песней No More Dream.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2015</div>
+                <h3>The Most Beautiful Moment in Life</h3>
+                <p>
+                    Начинается новая музыкальная эра.
+                    Серия альбомов HYYH рассказывает
+                    о молодости, мечтах и взрослении.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2016</div>
+                <h3>Эра WINGS</h3>
+                <p>
+                    Выходит альбом WINGS
+                    с заглавной песней Blood Sweat & Tears.
+                    Группа продолжает набирать популярность.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2017</div>
+                <h3>Первое признание Billboard</h3>
+                <p>
+                    BTS получают награду Top Social Artist
+                    на Billboard Music Awards.
+                    Это важный международный прорыв.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2018</div>
+                <h3>LOVE YOURSELF</h3>
+                <p>
+                    Альбом Love Yourself: Tear
+                    становится первым альбомом корейского
+                    исполнителя, возглавившим Billboard 200.
+                    RM также выступает в ООН.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2019</div>
+                <h3>Новые мировые горизонты</h3>
+                <p>
+                    Выходит Map of the Soul: Persona.
+                    BTS выступают на стадионе Wembley
+                    в Лондоне.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2020</div>
+                <h3>Dynamite</h3>
+                <p>
+                    Выходит первый полностью англоязычный
+                    сингл группы. Dynamite становится
+                    первой песней BTS на первом месте
+                    Billboard Hot 100.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2021</div>
+                <h3>Butter & Permission to Dance</h3>
+                <p>
+                    Группа выпускает новые мировые хиты,
+                    получает признание на American Music
+                    Awards и продолжает музыкальные эксперименты.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2022</div>
+                <h3>Новая глава</h3>
+                <p>
+                    Выходит альбом Proof.
+                    Участники объявляют о переходе
+                    к индивидуальным проектам и
+                    выполнению военной службы.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2025</div>
+                <h3>Возвращение участников</h3>
+                <p>
+                    Все семь участников завершают
+                    обязательную военную службу.
+                    ARMY ждут воссоединения группы.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="year">2026</div>
+                <h3>ARIRANG — новая эра</h3>
+                <p>
+                    20 марта BTS выпускают пятый
+                    студийный альбом ARIRANG.
+                    Группа возвращается с новым
+                    полноформатным проектом в полном составе.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="quiz-section reveal">
+
+    <div class="section-heading">
+        <span>04 — FUN ZONE</span>
+        <h2>Кто ты из BTS?</h2>
+        <p>Судьба уже всё решила. Осталось только нажать.</p>
+    </div>
+
+    <div class="quiz-box">
+
+        <div class="quiz-symbol">🔮</div>
+
+        <h2>Твоя BTS-судьба</h2>
+
+        <p>
+            Нажми на кнопку и узнай,
+            каким участником BTS ты была бы.
+            Предупреждаем: результаты могут быть
+            абсолютно нелепыми.
+        </p>
+
+        <button class="quiz-button" onclick="getResult()">
+            УЗНАТЬ СВОЮ СУДЬБУ ✦
+        </button>
+
+        <div class="quiz-result" id="quizResult">
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FACTS -->
+
+<section id="facts" class="reveal">
+
+    <div class="section-heading">
+        <span>05 — DID YOU KNOW?</span>
+        <h2>Интересные факты</h2>
+        <p>Немного BTS-знаний для настоящих ARMY.</p>
+    </div>
+
+    <div class="facts-grid">
+
+        <div class="fact">
+            <span>💜</span>
+            <h3>Что такое ARMY?</h3>
+            <p>
+                ARMY — официальное название
+                фанатского сообщества BTS.
+                Оно также ассоциируется
+                со словом «армия».
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>🎤</span>
+            <h3>Семь участников</h3>
+            <p>
+                В группе три рэпера и четыре
+                вокалиста. Каждый участник
+                обладает своим стилем и
+                творческой индивидуальностью.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>🌍</span>
+            <h3>Музыка без границ</h3>
+            <p>
+                BTS выступали на крупнейших
+                мировых сценах, сотрудничали
+                с международными артистами
+                и собирали стадионы.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>📚</span>
+            <h3>Смысл в музыке</h3>
+            <p>
+                В творчестве BTS часто
+                встречаются темы взросления,
+                самоопределения, дружбы
+                и принятия себя.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>🏆</span>
+            <h3>Исторические достижения</h3>
+            <p>
+                BTS стали первым корейским
+                исполнителем, возглавившим
+                Billboard 200 с альбомом
+                Love Yourself: Tear.
+            </p>
+        </div>
+
+        <div class="fact">
+            <span>✨</span>
+            <h3>Больше, чем группа</h3>
+            <p>
+                BTS известны не только
+                музыкальными проектами,
+                но и социальной кампанией
+                LOVE MYSELF совместно с UNICEF.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>BTS</h2>
+    <p>
+        MADE WITH LOVE FOR BTS & ARMY 💜
+        <br>
+        Seven members. One story. Infinite memories.
+        <br><br>
+        Фанатский образовательный проект.
+        Не является официальным сайтом BTS.
+        <br><br>
+        Источники:
+        <a href="https://bighitsmusic.com/bts/profile" target="_blank">BIGHIT MUSIC</a>
+        ·
+        <a href="https://en.yna.co.kr/view/AEN20221017007900315" target="_blank">Yonhap</a>
+        ·
+        <a href="https://ibighit.com/en/bts/discography/detail/arirang" target="_blank">ARIRANG</a>
+        <br><br>
+        © 2026 Purple Universe
+    </p>
+</footer>
+
+<button class="top-button" id="topButton"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</button>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+// QUIZ
+
+const results = [
+    {
+        name: "Ты — RM! 🐨",
+        text: "Ты просто хотела спокойно провести день, но случайно сломала три вещи, уронила четвёртую и философски задумалась о смысле жизни. Зато у тебя есть интеллект, харизма и способность потерять телефон, держа его в руках."
+    },
+    {
+        name: "Ты — Jin! 🥢",
+        text: "Ты уверена, что являешься главным визуалом этой вселенной. И знаешь что? Спорить никто не собирается. Ты шутишь даже в самые неподходящие моменты, а твоя самооценка заслуживает отдельной награды."
+    },
+    {
+        name: "Ты — SUGA! 🐱",
+        text: "Ты говоришь, что не любишь людей, но почему-то все постоянно приходят к тебе за советом. Тебе нужен покой, кофе и чтобы никто не трогал твой плейлист. Внутри ты намного мягче, чем пытаешься показать."
+    },
+    {
+        name: "Ты — j-hope! ☀️",
+        text: "Ты официально отвечаешь за настроение всей компании. Но если кто-то испортит тебе день, солнце мгновенно превратится в грозу. Поздравляем: ты главный источник энергии и одновременно главный контролёр порядка."
+    },
+    {
+        name: "Ты — Jimin! 🐥",
+        text: "Ты можешь выглядеть невероятно мило, а через секунду заставить всех забыть, как дышать, своей харизмой. Ты переживаешь обо всех, но сама иногда нуждаешься в напоминании, что тоже заслуживаешь заботы."
+    },
+    {
+        name: "Ты — V! 🐻",
+        text: "Твой мозг работает по собственной системе координат. Ты можешь внезапно заинтересоваться совершенно случайной вещью, сказать что-то загадочное и уйти в закат. Никто не понял, что произошло, но всем понравилось."
+    },
+    {
+        name: "Ты — Jung Kook! 🐰",
+        text: "Ты решила попробовать что-то новое и через пять минут уже профессионал. У тебя сто хобби, тысяча идей и совершенно отсутствует желание вовремя лечь спать. Твоя главная проблема — ты хочешь уметь вообще всё."
+    },
+    {
+        name: "Ты — Чонгук, виновник банановой трагедии! 🍌",
+        text: "Ты была Чонгуком, который не отдал Хосоку банан. Простите, теперь вы навечно его враг. Хосок помнит всё. Даже если прошло десять лет. Особенно если прошло десять лет."
+    },
+    {
+        name: "Ты — жертва семейного хаоса BTS! 💜",
+        text: "Ты просто зашла на кухню попить воды, а через минуту оказалась участницей спора между Джином и Юнги, свидетелем танцев Хосока и психологом для Намджуна. Обычный вторник."
+    },
+    {
+        name: "Ты — человек, который потерялся на репетиции! 🕺",
+        text: "Тебе сказали повторить движение один раз. Ты повторила его двадцать семь раз, придумала собственную хореографию и теперь никто не понимает, что вообще происходит. Но выглядит эффектно!"
+    },
+    {
+        name: "Ты — официальный хранитель мемов BTS! 📱",
+        text: "У тебя в галерее 800 скриншотов, 300 мемов и ни одного нормального объяснения, зачем они нужны. Зато ты можешь вспомнить любой момент из жизни BTS с точностью до секунды."
+    }
+];
+
+let previousResult = -1;
+
+function getResult() {
+
+    let index;
+
+    do {
+        index = Math.floor(Math.random() * results.length);
+    } while (index === previousResult);
+
+    previousResult = index;
+
+    const resultBox = document.getElementById("quizResult");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+
+    resultBox.style.display = "block";
+
+    resultBox.style.animation = "none";
+    void resultBox.offsetWidth;
+    resultBox.style.animation = "appear 0.5s ease";
+
+    resultTitle.textContent = results[index].name;
+    resultText.textContent = results[index].text;
+
+    resultBox.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// BACK TO TOP
+
+window.addEventListener("scroll", () => {
+    const button = document.getElementById("topButton");
+
+    if (window.scrollY > 400) {
+        button.style.display = "block";
+    } else {
+        button.style.display = "none";
+    }
+});
+
+</script>
+
+</body>
+</html>
